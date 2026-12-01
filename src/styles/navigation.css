@@ -1,0 +1,105 @@
+/* NAVIGATION */
+
+.navbar {
+  height: 82px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 250, 253, 0.96);
+  border-bottom: 1px solid #f5e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px 17px 17px 7px;
+  background: linear-gradient(145deg, #fa9cc9, #a98af1);
+  box-shadow: 0 7px 18px #d88abb45;
+  transition: transform .35s ease;
+}
+
+.brand-symbol svg {
+  width: 39px;
+  height: 39px;
+}
+
+.brand:hover .brand-symbol {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.brand-wordmark {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 29px;
+  letter-spacing: -1.5px;
+  color: #543c5c;
+}
+
+.brand-wordmark span {
+  color: #ec80b7;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  color: #796b7b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-links a {
+  transition: color .2s ease;
+}
+
+.nav-links a:hover {
+  color: #dc76a7;
+}
+
+.nav-cta,
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(120deg, #ed8bb8, #a58ae7);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 23px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px #df9bc533;
+  transition: .25s ease;
+}
+
+.nav-cta:hover,
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px #df9bc555;
+}
+
+.mobile-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: #604c68;
+}
+
+
+
+/* GLAMORA MULTI-PAGE EXPERIENCE */
+.nav-links a.active { color: #d56da7; }

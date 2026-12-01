@@ -1,0 +1,225 @@
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .navbar {
+    padding: 0 4%;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .character-section,
+  .features-section,
+  .fashion-section {
+    padding: 75px 6%;
+  }
+
+  .character-types {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .navbar {
+    height: 72px;
+    padding: 0 5%;
+  }
+
+  .brand-symbol {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-wordmark {
+    font-size: 25px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    box-shadow: 0 12px 20px #0000000c;
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 7% 25px;
+    text-align: center;
+  }
+
+  .hero-content {
+    margin: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 12vw, 62px);
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions,
+  .hero-note {
+    justify-content: center;
+  }
+
+  .hero-art {
+    min-height: 400px;
+  }
+
+  .circle-one {
+    width: 290px;
+    height: 290px;
+  }
+
+  .circle-two {
+    width: 235px;
+    height: 235px;
+  }
+
+  .character-face {
+    font-size: 85px;
+  }
+
+  .character-dress {
+    font-size: 100px;
+  }
+
+  .card-top {
+    right: -5px;
+  }
+
+  .card-bottom {
+    left: -5px;
+  }
+
+  .surprise-caption {
+    right: 0;
+    bottom: -12px;
+  }
+
+  .character-section,
+  .features-section,
+  .fashion-section {
+    padding: 65px 6%;
+  }
+
+  .character-types,
+  .feature-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+  }
+
+  .character-type {
+    padding: 25px 12px;
+  }
+
+  .feature-card {
+    padding: 19px;
+  }
+
+  .category-card {
+    flex-wrap: wrap;
+    padding: 17px;
+  }
+
+  .category-card h3 {
+    min-width: 65%;
+  }
+
+  .mystery-section {
+    margin: 10px 5% 55px;
+    padding: 55px 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 390px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions a,
+  .hero-actions button {
+    width: 100%;
+  }
+
+  .character-types,
+  .feature-grid,
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: 350px;
+  }
+
+  .circle-one {
+    width: 250px;
+    height: 250px;
+  }
+
+  .circle-two {
+    width: 210px;
+    height: 210px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+@media(max-width:900px){.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-character-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.nav-links{gap:14px;font-size:12px}.nav-account .nav-style{display:none}}
+@media(max-width:700px){.home-world,.subpage,.mystery-page{padding:38px 5% 55px}.home-intro{margin-bottom:32px}.home-section-title{align-items:flex-start}.home-section-title>a{font-size:10px}.home-character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-character-card{padding:12px 9px}.home-character-avatar{aspect-ratio:1.5;font-size:65px}.studio-grid{grid-template-columns:1fr}.studio-card p{min-height:0}.fashion-shelf-grid{grid-template-columns:1fr}.subpage-banner,.mystery-bottom{align-items:flex-start;flex-direction:column}.subpage-banner>a{white-space:normal}.mystery-play-area{min-height:370px;padding:15px}.mystery-bottom{gap:13px}.nav-links .nav-mystery{display:flex}}
+@media(max-width:390px){.home-section-title{flex-direction:column}.home-intro h1{font-size:38px}.home-quick-links{flex-direction:column}.fashion-shelf{padding:14px}.fashion-shelf>span{width:48px;height:48px;font-size:25px}}

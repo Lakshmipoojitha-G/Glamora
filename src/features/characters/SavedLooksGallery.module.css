@@ -1,0 +1,566 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(35, 20, 43, 0.72);
+    backdrop-filter: blur(10px);
+}
+
+.gallery {
+    width: min(1050px, 100%);
+    max-height: min(90vh, 850px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #fffafd, #f8efff);
+    box-shadow: 0 25px 90px rgba(25, 10, 40, 0.3);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px 30px 22px;
+    background:
+        radial-gradient(circle at 85% 15%, #f9d9ed 0, transparent 30%),
+        linear-gradient(120deg, #fff3fa, #f4eaff);
+    border-bottom: 1px solid #f0e2f2;
+}
+
+.heading {
+    min-width: 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #a45b9b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.heading h2 {
+    margin: 9px 0 5px;
+    color: #432c50;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.heading p {
+    margin: 0;
+    color: #88758e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.closeButton {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ead8ec;
+    border-radius: 50%;
+    background: #ffffffd9;
+    color: #76527d;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.closeButton:hover {
+    transform: rotate(90deg);
+    background: #f7e5f3;
+    color: #a34288;
+}
+
+.collectionBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 30px;
+    border-bottom: 1px solid #f0e6f1;
+    background: #fffafd;
+}
+
+.collectionCount {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #a24f91;
+    font-size: 13px;
+}
+
+.collectionCount strong {
+    color: #59365f;
+    font-size: 16px;
+}
+
+.collectionHint {
+    color: #a18ba4;
+    font-size: 11px;
+    text-align: right;
+}
+
+.lookGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+    padding: 23px 30px 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.lookCard {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #eedff0;
+    border-radius: 19px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(94, 57, 103, 0.06);
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.lookCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 27px rgba(94, 57, 103, 0.13);
+}
+
+.cardPreview {
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, #ffffff 0, transparent 42%),
+        linear-gradient(145deg, #fbe8f4, #eee5ff);
+}
+
+.previewSparkle,
+.previewSparkleTwo {
+    position: absolute;
+    color: #c18ec2;
+    animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.previewSparkle {
+    top: 24px;
+    left: 24px;
+    font-size: 20px;
+}
+
+.previewSparkleTwo {
+    top: 48px;
+    right: 30px;
+    font-size: 25px;
+    animation-delay: 0.8s;
+}
+
+.previewAvatar {
+    position: relative;
+    width: 76px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 4px;
+}
+
+.avatarHair {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    width: 43px;
+    height: 39px;
+    overflow: hidden;
+    border-radius: 48% 48% 35% 35%;
+    background: #75462f;
+    color: transparent;
+}
+
+.avatarFace {
+    position: absolute;
+    top: 8px;
+    z-index: 2;
+    width: 35px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 48%;
+    background: #f3c6a9;
+    color: #68414c;
+    font-size: 19px;
+}
+
+.avatarOutfit {
+    position: absolute;
+    top: 44px;
+    z-index: 3;
+    width: 55px;
+    height: 42px;
+    border-radius: 13px 13px 7px 7px;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+}
+
+.avatarBottom {
+    position: absolute;
+    top: 84px;
+    z-index: 2;
+    width: 43px;
+    height: 29px;
+    border-radius: 4px 4px 10px 10px;
+}
+
+.previewCharacter {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    left: 9px;
+    overflow: hidden;
+    color: #8d6892;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cardBody {
+    padding: 15px;
+}
+
+.cardBody h3 {
+    margin: 0;
+    overflow: hidden;
+    color: #503a58;
+    font-size: 14px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.outfitDescription {
+    min-height: 32px;
+    margin: 7px 0 10px;
+    color: #947f99;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.cardMeta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 12px;
+    color: #a28ea5;
+    font-size: 10px;
+}
+
+.cardMeta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cardActions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.loadButton {
+    min-width: 0;
+    min-height: 36px;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 9px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #d987bd, #a986d9);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.loadButton:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.iconButton {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid #eee2ef;
+    border-radius: 10px;
+    background: #fffaff;
+    color: #86648e;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.iconButton:hover {
+    background: #f4e9f7;
+    border-color: #d9bce1;
+}
+
+.deleteButton:hover {
+    border-color: #f0c4cc;
+    background: #fff0f2;
+    color: #c34e6a;
+}
+
+.renameForm {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.renameForm input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid #d9b9df;
+    border-radius: 8px;
+    outline: none;
+    color: #503a58;
+    font: inherit;
+    font-size: 12px;
+}
+
+.renameForm input:focus {
+    border-color: #b27bc1;
+    box-shadow: 0 0 0 3px #b27bc11c;
+}
+
+.renameForm button {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: #e9d9f3;
+    color: #70477f;
+    cursor: pointer;
+}
+
+.renameForm button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.deleteConfirmation {
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #f2d4da;
+    border-radius: 10px;
+    background: #fff6f7;
+}
+
+.deleteConfirmation p {
+    margin: 0 0 8px;
+    color: #87505e;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.deleteConfirmation div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.deleteConfirmation button {
+    padding: 6px 10px;
+    border: 1px solid #ead6db;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #87505e;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.deleteConfirmation button:last-child {
+    border-color: #c85b76;
+    background: #c85b76;
+    color: #ffffff;
+}
+
+.emptyState {
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 25px;
+    text-align: center;
+}
+
+.emptyIcon {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #f8e3f2, #eee4ff);
+    color: #a76eae;
+}
+
+.emptySparkle {
+    position: absolute;
+    top: 3px;
+    right: 0;
+    color: #d2a04f;
+}
+
+.emptyState h3 {
+    margin: 0 0 9px;
+    color: #503a58;
+    font-size: 20px;
+}
+
+.emptyState p {
+    max-width: 390px;
+    margin: 0;
+    color: #927f98;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.emptyButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 21px;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #d987bd, #a986d9);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 30px;
+    border-top: 1px solid #f0e6f1;
+    background: #fffafd;
+    color: #a184a5;
+    font-size: 11px;
+}
+
+.footer button {
+    padding: 9px 13px;
+    border: 1px solid #e6d3e9;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #80578b;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.footer button:hover {
+    border-color: #cda9d5;
+    background: #f9effa;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(0.85) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(18deg);
+    }
+}
+
+@media (max-width: 760px) {
+    .overlay {
+        padding: 10px;
+    }
+
+    .gallery {
+        max-height: 94vh;
+        border-radius: 19px;
+    }
+
+    .header {
+        padding: 20px 18px 17px;
+    }
+
+    .collectionBar {
+        padding: 12px 18px;
+    }
+
+    .lookGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 17px;
+    }
+
+    .cardBody {
+        padding: 12px;
+    }
+
+    .footer {
+        padding: 13px 18px;
+    }
+}
+
+@media (max-width: 460px) {
+    .lookGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .cardPreview {
+        min-height: 160px;
+    }
+
+    .collectionHint {
+        display: none;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

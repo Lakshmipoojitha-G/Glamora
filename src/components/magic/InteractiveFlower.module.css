@@ -1,0 +1,109 @@
+.flowerButton {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9998;
+
+    width: 115px;
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flowerButton:disabled {
+    cursor: default;
+}
+
+.flower {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    filter: drop-shadow(0 7px 12px #d58bc755);
+}
+
+/* Interaction hint stays straight and readable */
+.hint {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 7px 12px;
+    border-radius: 20px;
+
+    background: linear-gradient(135deg, #fff0f8, #f4e7ff);
+    color: #ad5795;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+
+    border: 1px solid #f4c9e5;
+    box-shadow: 0 4px 12px #b879a344;
+
+    pointer-events: none;
+    animation: hintPulse 2s ease-in-out infinite;
+}
+
+/* Hover effect */
+.flowerButton:hover .flower {
+    filter: drop-shadow(0 9px 16px #d58bc799);
+}
+
+/* Keyboard accessibility */
+.flowerButton:focus-visible {
+    outline: 2px solid #c58bfa;
+    outline-offset: 5px;
+    border-radius: 20px;
+}
+
+/* Gentle hint glow */
+@keyframes hintPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 12px #b879a322;
+    }
+
+    50% {
+        box-shadow: 0 5px 18px #d58bc788;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .flowerButton {
+        right: 10px;
+        bottom: 15px;
+        width: 90px;
+        height: 120px;
+    }
+
+    .hint {
+        bottom: -3px;
+        padding: 5px 9px;
+        font-size: 9px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hint {
+        animation: none;
+    }
+}
